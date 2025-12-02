@@ -1,0 +1,63 @@
+# ----------------------------------------------------------------
+# Python
+# ----------------------------------------------------------------
+
+# Virtual Environments
+# This is the most important! Never commit your 'venv' folder.
+/venv/
+/env/
+/.venv/
+/.env/
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Egg and build artifacts
+.egg-info/
+dist/
+build/
+*.egg
+
+# ----------------------------------------------------------------
+# Secrets & Config
+# ----------------------------------------------------------------
+
+# Your local environment variables
+# CRITICAL: Never commit your .env file
+/.env
+/.env.*
+!/.env.example
+
+# ----------------------------------------------------------------
+# IDE & Editor Files
+# ----------------------------------------------------------------
+
+# VS Code
+.vscode/
+
+# PyCharm / IntelliJ
+.idea/
+
+# ----------------------------------------------------------------
+# Operating System Files
+# ----------------------------------------------------------------
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# ----------------------------------------------------------------
+# Testing
+# ----------------------------------------------------------------
+
+.pytest_cache/
+.tox/
+htmlcov/
+
+# ChromaDB
+chroma_db/
