@@ -25,6 +25,7 @@ class ChatRequest(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
+    has_answer: bool
     retrieved_chunks: list[str]
     retrieved_article_ids: list[int]
 
@@ -46,7 +47,8 @@ def ask_question(request: ChatRequest):
         # We just want the first (and only) query's results
         if not results['documents'][0]:
             return ChatResponse(
-                answer="I'm sorry, I don't have information on that topic.",
+                answer=rag_utils.NO_INFORMATION_ANSWER,
+                has_answer=False,
                 retrieved_chunks=[],
                 retrieved_article_ids=[]
             )
@@ -62,9 +64,16 @@ def ask_question(request: ChatRequest):
         full_context = "\n---\n".join(context_chunks)
         print("Generating LLM answer...")
         answer = rag_utils.get_llm_answer(full_context, request.question)
+        normalized_answer = answer.strip().replace("’", "'").lstrip('"*_ ').casefold()
+        no_answer_prefixes = (
+            rag_utils.NO_INFORMATION_ANSWER.rstrip(".").casefold(),
+            rag_utils.GENERATION_ERROR_ANSWER.rstrip(".").casefold(),
+        )
+        has_answer = bool(normalized_answer) and not normalized_answer.startswith(no_answer_prefixes)
         
         return ChatResponse(
-            answer=answer, 
+            answer=answer,
+            has_answer=has_answer,
             retrieved_chunks=context_chunks, 
             retrieved_article_ids=list(article_ids)
         )

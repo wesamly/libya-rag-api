@@ -11,6 +11,9 @@ from dotenv import load_dotenv
 # Load environment variables from .env
 load_dotenv()
 
+NO_INFORMATION_ANSWER = "I'm sorry, I don't have information on that topic."
+GENERATION_ERROR_ANSWER = "Sorry, I had trouble generating a response."
+
 # --- 1. AI & MODEL LOADING -------------------------------
 
 def load_embedding_model():
@@ -50,7 +53,7 @@ def get_llm_answer(context: str, question: str):
     system_prompt = f"""
     You are a helpful assistant for a knowledge base about Libya.
     Answer the user's question based *only* on the following context.
-    If the answer is not in the context, say "I'm sorry, I don't have information on that topic."
+    If the answer is not in the context, reply with exactly: {NO_INFORMATION_ANSWER}
     Be concise and helpful.
 
     Context:
@@ -72,7 +75,7 @@ def get_llm_answer(context: str, question: str):
         return response.json()['message']['content']
     except Exception as e:
         print(f"Error calling Ollama: {e}")
-        return "Sorry, I had trouble generating a response."
+        return GENERATION_ERROR_ANSWER
 
 # --- 2. DATABASE CONNECTIONS -----------------------------
 
